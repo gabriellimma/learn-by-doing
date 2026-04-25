@@ -298,17 +298,13 @@ No authentication, no server-side data, no user input that reaches a backend. Ph
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should old l1/l2 (Funções, Condicionais) be preserved as a separate Module 2?**
-   - What we know: CONTEXT.md D-03 says "restructure curriculum so Module 1 = Variáveis & Tipos" and CONTEXT.md discretion says "whether to keep l1/l2 as separate module or fold into Module 1."
-   - What's unclear: Whether the planner should add a Module 2 with the old lessons or simply discard them.
-   - Recommendation: Discard them for now (they are infrastructure placeholders). The Conditionals and Functions topics are explicitly deferred in CONTEXT.md.
+   - RESOLVED: Discard. Plan 04-01 replaces the entire curriculum array with 10 Variáveis & Tipos lessons. Conditionals and Functions are explicitly deferred in CONTEXT.md.
 
 2. **Auto-advance on last lesson?**
-   - When the last lesson's tests pass, `nextUrl` is `null`. The auto-advance code as proposed will not fire (condition `allPassed && nextUrl`). The user must manually click "Ver Resumo".
-   - This is the cleanest UX — no phantom navigation to the overview on lesson completion.
-   - Recommendation: Leave as-is. The "Ver Resumo" button is prominent and the learner has clear agency.
+   - RESOLVED: No auto-advance on last lesson (nextUrl is null). "Ver Resumo →" button provides clear next action. Plan 04-02 implements this exactly.
 
 ---
 
