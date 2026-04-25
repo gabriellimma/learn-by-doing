@@ -57,3 +57,7 @@ Plans:
 1. Completing an exercise successfully saves its status to `localStorage`.
 2. Refreshing the page retains the completed state.
 3. Topic overview page shows accurate completion indicators.
+
+## Todos
+
+- [ ] **Save correct code per lesson** — When a user passes all test cases, save their working code to localStorage so that when they revisit a completed lesson, they can see how they solved it. Surface this in the IDE as a "Minha solução" view alongside the default starter code.
