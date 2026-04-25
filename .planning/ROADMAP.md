@@ -1,0 +1,53 @@
+# Roadmap
+
+**5 phases** | **11 requirements mapped** | All covered ✓
+
+| # | Phase | Goal | Requirements | Success Criteria |
+|---|-------|------|--------------|------------------|
+| 1 | Next.js Foundation & Landing Page | Setup Next.js, port CSS tokens, build landing page. | PLAT-01, PLAT-02, PLAT-03 | 3 |
+| 2 | IDE UI & CodeMirror Setup | Build split-pane UI and integrate CodeMirror 6. | IDE-01 | 3 |
+| 3 | Sandbox Execution Engine | Implement Web Worker for safe JS execution. | IDE-02, IDE-03 | 3 |
+| 4 | Curriculum Data Layer & Navigation | Decouple content and build topic/exercise routing. | CURR-01, CURR-02, CURR-03 | 3 |
+| 5 | Local Storage Progress Tracking | Persist progress to local storage. | PROG-01, PROG-02 | 3 |
+
+## Phase Details
+
+### Phase 1: Next.js Foundation & Landing Page
+**Goal**: Setup Next.js, port existing CSS, build the landing page.
+**Requirements**: PLAT-01, PLAT-02, PLAT-03
+**Success Criteria**:
+1. Next.js app runs locally with App Router.
+2. Global CSS and tokens match the prototype exactly.
+3. Landing page renders the hero, features, and module grid component.
+
+### Phase 2: IDE UI & CodeMirror Setup
+**Goal**: Build the split-pane IDE interface and integrate CodeMirror 6.
+**Requirements**: IDE-01
+**Success Criteria**:
+1. Split-pane layout is responsive and matches the prototype design.
+2. CodeMirror 6 editor is functional as a Client Component without SSR errors.
+3. JavaScript syntax highlighting is active.
+
+### Phase 3: Sandbox Execution Engine
+**Goal**: Implement the Web Worker for safe, browser-based JavaScript execution.
+**Requirements**: IDE-02, IDE-03
+**Success Criteria**:
+1. Code written in the editor executes and prints to an output window.
+2. Infinite loops (e.g., `while(true) {}`) are caught and terminated via timeout.
+3. Worker initializes cleanly in the Next.js environment.
+
+### Phase 4: Curriculum Data Layer & Navigation
+**Goal**: Decouple content from UI and build the routing/navigation for exercises.
+**Requirements**: CURR-01, CURR-02, CURR-03
+**Success Criteria**:
+1. Exercise content is loaded from structured data (JSON/MDX) into the UI.
+2. Next/Prev buttons successfully navigate between exercises.
+3. Users can jump directly into any topic via the topic overview page.
+
+### Phase 5: Local Storage Progress Tracking
+**Goal**: Persist user progress so they can resume learning.
+**Requirements**: PROG-01, PROG-02
+**Success Criteria**:
+1. Completing an exercise successfully saves its status to `localStorage`.
+2. Refreshing the page retains the completed state.
+3. Topic overview page shows accurate completion indicators.

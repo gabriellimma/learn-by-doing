@@ -1,6 +1,6 @@
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: Not started (ready for phase 1)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-04-25 — Milestone v1.0 started
+Status: Roadmap proposed
+Last activity: 2026-04-25 — Milestone v1.0 roadmap created
