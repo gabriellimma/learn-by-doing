@@ -39,6 +39,12 @@
 ### Phase 4: Curriculum Data Layer & Navigation
 **Goal**: Decouple content from UI and build the routing/navigation for exercises.
 **Requirements**: CURR-01, CURR-02, CURR-03
+**Plans:** 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Author 10 Variáveis & Tipos lessons in lib/curriculum.ts
+- [ ] 04-02-PLAN.md — Wire auto-advance and "Ver Resumo" end-of-module button
+
 **Success Criteria**:
 1. Exercise content is loaded from structured data (JSON/MDX) into the UI.
 2. Next/Prev buttons successfully navigate between exercises.
