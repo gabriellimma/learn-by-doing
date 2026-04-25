@@ -42,7 +42,7 @@ Declared values (multiples of 4):
 | 2xl | 32px | Vertical gap between module cards |
 | 3xl | 40px | Page top/bottom padding on overview |
 
-Exceptions: Topbar badge uses `padding: 2px 6px` (2px vertical is intentional — matches existing `.badgeSm` pattern in page.module.css line 57).
+No new spacing tokens are introduced. The Topbar badge reuses the existing `.badgeSm` CSS class from `page.module.css` line 57 — no new spacing values are declared.
 
 ---
 
@@ -55,7 +55,9 @@ All type for new elements must use existing tokens — no new sizes or weights.
 | Body (lesson row title) | 15px | 500 | `var(--sans)` | 1.5 |
 | Label (badge text in Topbar) | 11px | 600 | `var(--mono)` | 1 |
 | Label (inline checkmark on overview) | 14px | — (inherits) | `var(--mono)` | 1 |
-| Meta (lesson number, CTA link) | 12px–14px | 400–500 | `var(--mono)` | 1 |
+| Meta (lesson number, CTA link) | 12px–14px | 500 | `var(--mono)` | 1 |
+
+Weights in use: 500 (body/default) and 600 (badge/emphasis). No other weights are introduced.
 
 Source: Matched to existing `.modulePath` (12px mono), `.badgeSm` (10px mono), lesson row copy (15px sans 500) in `app/learning/page.tsx` and `page.module.css`.
 
@@ -90,13 +92,11 @@ No new colors are introduced. All values are existing CSS custom properties.
 
 **Appearance:**
 ```
+Reuses existing .badgeSm class from page.module.css line 57.
+Additional overrides:
 background: var(--accent)   → #00ff88
 color: #000                  (black text for contrast on green)
-font-family: var(--mono)
-font-size: 11px
 font-weight: 600
-padding: 2px 6px
-border-radius: var(--radius-sm) → 4px
 margin-left: 12px
 ```
 
