@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSLab — Exercício</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #111;
+  --elevated: #1a1a1a;
+  --border:   #2a2a2a;
+  --border-s: #1e1e1e;
+  --fg:       #f0f0f0;
+  --fg-muted: #888;
+  --fg-faint: #444;
+  --accent:   #00ff88;
+  --accent-h: #00e676;
+  --mono:     'JetBrains Mono', monospace;
+  --sans:     'Inter', sans-serif;
+  --radius:   6px;
+}
+
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); display: flex; flex-direction: column; }
+
+/* ── TOP BAR ── */
+.topbar {
+  height: 48px; background: var(--surface); border-bottom: 1px solid var(--border-s);
+  display: flex; align-items: center; padding: 0 20px; gap: 16px; flex-shrink: 0; z-index: 10;
+}
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logo-badge {
+  width: 24px; height: 24px; background: var(--accent); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-weight: 700; font-size: 10px; color: #000;
+}
+.logo-word { font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--fg); }
+.divider-v { width: 1px; height: 20px; background: var(--border); }
+.module-path { font-family: var(--mono); font-size: 12px; color: var(--fg-faint); display: flex; align-items: center; gap: 6px; }
+.module-path .sep { opacity: 0.4; }
+.module-path .cur { color: var(--fg-muted); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.nav-btn {
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  background: transparent; border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--fg-muted); padding: 5px 14px; cursor: pointer; transition: all 150ms;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-btn:hover { border-color: #444; color: var(--fg); }
+.nav-btn-next {
+  background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600;
+}
+.nav-btn-next:hover { background: var(--accent-h); border-color: var(--accent-h); color: #000; }
+.progress-wrap { display: flex; align-items: center; gap: 8px; }
+.progress-bar { width: 100px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; width: 17%; transition: width 400ms ease; }
+.progress-label { font-family: var(--mono); font-size: 11px; color: var(--fg-faint); }
+
+/* ── MAIN SPLIT ── */
+.main { display: flex; flex: 1; overflow: hidden; }
+
+/* ── LEFT PANEL ── */
+.left-panel {
+  width: 42%; min-width: 300px; border-right: 1px solid var(--border-s);
+  display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
+}
+.panel-tabs { display: flex; border-bottom: 1px solid var(--border-s); flex-shrink: 0; }
+.tab {
+  font-family: var(--mono); font-size: 12px; padding: 10px 18px; cursor: pointer;
+  color: var(--fg-faint); border-bottom: 2px solid transparent; transition: all 150ms;
+  background: none; border-top: none; border-left: none; border-right: none;
+}
+.tab:hover { color: var(--fg-muted); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.panel-scroll { flex: 1; overflow-y: auto; padding: 28px 32px; }
+.panel-scroll::-webkit-scrollbar { width: 4px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* lesson */
+.lesson-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.badge-sm { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 3px; font-family: var(--mono); }
+.b-green { background: rgba(0,255,136,0.12); color: var(--accent); border: 1px solid rgba(0,255,136,0.2); }
+.b-gray  { background: rgba(255,255,255,0.05); color: var(--fg-faint); border: 1px solid var(--border); }
+.lesson-title { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--fg); margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.2; }
+.lesson-desc { font-size: 14px; color: var(--fg-muted); line-height: 1.7; margin-bottom: 24px; }
+.concept-block { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.concept-label { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 12px; }
+.concept-code { font-family: var(--mono); font-size: 13px; line-height: 1.8; }
+.kw { color: #ff79c6; } .fn { color: #50fa7b; } .str { color: #f1fa8c; }
+.num { color: #bd93f9; } .cmt { color: #6272a4; } .var { color: #8be9fd; } .pun { color: #cdd6f4; }
+.task-block { background: rgba(0,255,136,0.04); border: 1px solid rgba(0,255,136,0.15); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+.task-label { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.task-text { font-size: 14px; color: var(--fg); line-height: 1.65; }
+.task-text code { font-family: var(--mono); font-size: 12px; color: var(--accent); background: rgba(0,255,136,0.08); padding: 1px 6px; border-radius: 3px; }
+.hint-btn { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-faint); background: none; border: none; cursor: pointer; padding: 0; transition: color 150ms; }
+.hint-btn:hover { color: var(--fg-muted); }
+.hint-block { background: rgba(255,184,0,0.05); border: 1px solid rgba(255,184,0,0.2); border-radius: var(--radius); padding: 16px; margin-top: 12px; font-size: 13px; color: #ffc800; line-height: 1.6; display: none; }
+.hint-block.visible { display: block; }
+
+/* ── RIGHT PANEL — IDE ── */
+.right-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); position: relative; }
+.ide-header { background: var(--surface); border-bottom: 1px solid var(--border-s); padding: 0 16px; display: flex; align-items: center; gap: 8px; height: 40px; flex-shrink: 0; }
+.file-tab { font-family: var(--mono); font-size: 12px; color: var(--fg-faint); padding: 0 12px; height: 40px; display: flex; align-items: center; border-bottom: 2px solid transparent; cursor: pointer; }
+.file-tab.active { color: var(--fg); border-bottom-color: var(--accent); }
+.ide-actions { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.icon-btn {
+  background: transparent; border: 1px solid var(--border); border-radius: 4px;
+  color: var(--fg-faint); font-family: var(--mono); font-size: 11px; padding: 4px 10px;
+  cursor: pointer; transition: all 150ms;
+}
+.icon-btn:hover { border-color: #444; color: var(--fg-muted); }
+
+/* danger variant for clear */
+.icon-btn-danger {
+  background: rgba(255,77,77,0.08); color: #ff6b6b;
+  border: 1px solid rgba(255,77,77,0.2); border-radius: 4px;
+  font-family: var(--mono); font-size: 11px; padding: 4px 10px; cursor: pointer;
+  transition: background 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
+  position: relative; overflow: hidden;
+}
+.icon-btn-danger:hover {
+  background: rgba(255,77,77,0.18);
+  border-color: rgba(255,77,77,0.45);
+  color: #ff8080;
+  box-shadow: 0 0 10px rgba(255,77,77,0.12);
+}
+.icon-btn-danger:active { transform: scale(0.95); }
+
+.run-btn {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  background: var(--accent); color: #000; border: none; border-radius: 4px;
+  padding: 6px 16px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+  transition: background 120ms, transform 80ms;
+  position: relative; overflow: hidden;
+}
+.run-btn:hover { background: var(--accent-h); }
+.run-btn:active { transform: scale(0.96); }
+
+/* editor */
+.editor-wrap { flex: 1; overflow: auto; position: relative; min-height: 0; }
+.editor-wrap::-webkit-scrollbar { width: 4px; }
+.editor-wrap::-webkit-scrollbar-thumb { background: var(--border); }
+.line-numbers { position: absolute; top: 0; left: 0; padding: 20px 0; width: 48px; text-align: right; pointer-events: none; }
+.ln { font-family: var(--mono); font-size: 13px; line-height: 1.85; color: var(--fg-faint); padding-right: 16px; user-select: none; }
+.code-area {
+  padding: 20px 20px 20px 64px;
+  font-family: var(--mono); font-size: 13px; line-height: 1.85;
+  min-height: 100%; outline: none; white-space: pre; caret-color: var(--accent);
+  color: var(--fg); cursor: text;
+}
+
+/* output */
+.output-panel { border-top: 1px solid var(--border-s); height: 180px; flex-shrink: 0; display: flex; flex-direction: column; }
+.output-header { padding: 8px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-s); flex-shrink: 0; }
+.output-title { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--fg-faint); letter-spacing: 0.06em; text-transform: uppercase; }
+.output-status { font-family: var(--mono); font-size: 11px; margin-left: auto; }
+.status-ok  { color: var(--accent); }
+.status-err { color: #ff6b6b; }
+.output-body { flex: 1; overflow-y: auto; padding: 14px 20px; font-family: var(--mono); font-size: 12px; line-height: 1.8; }
+.output-body::-webkit-scrollbar { width: 3px; }
+.output-body::-webkit-scrollbar-thumb { background: var(--border); }
+.out-line { display: flex; gap: 8px; }
+.out-prompt { color: var(--fg-faint); }
+.out-val    { color: var(--fg); }
+.out-ok     { color: var(--accent); }
+.out-err    { color: #ff6b6b; }
+.out-muted  { color: var(--fg-faint); }
+
+/* success toast */
+.success-toast {
+  position: absolute; bottom: 200px; right: 20px;
+  background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3);
+  border-radius: var(--radius); padding: 14px 20px;
+  font-family: var(--mono); font-size: 13px; color: var(--accent);
+  display: none; align-items: center; gap: 10px; z-index: 20;
+  animation: slideIn 200ms ease;
+}
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.success-toast.visible { display: flex; }
+
+/* resize handle */
+.resize-handle { width: 4px; background: var(--border-s); cursor: col-resize; transition: background 150ms; flex-shrink: 0; }
+.resize-handle:hover { background: rgba(0,255,136,0.3); }
+
+/* ripple */
+.ripple-btn .ripple, .icon-btn-danger .ripple, .run-btn .ripple {
+  position: absolute; border-radius: 50%;
+  transform: scale(0); animation: ripple-anim 450ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="logo" href="index.html">
+    <div class="logo-badge">JS</div>
+    <span class="logo-word">lab</span>
+  </a>
+  <div class="divider-v"></div>
+  <div class="module-path">
+    <span>Módulo 01</span>
+    <span class="sep">/</span>
+    <span class="cur" id="exerciseTitle">Exercício 3 — Funções básicas</span>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressLabel">3 / 12</span>
+    </div>
+    <button class="nav-btn" onclick="prevExercise()">← Anterior</button>
+    <button class="nav-btn nav-btn-next" onclick="nextExercise()">Próximo →</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: EXPLANATION -->
+  <div class="left-panel" id="leftPanel">
+    <div class="panel-tabs">
+      <button class="tab active" onclick="switchTab(this,'lesson')">Lição</button>
+      <button class="tab" onclick="switchTab(this,'tests')">Testes</button>
+    </div>
+    <div class="panel-scroll" id="lessonPane">
+      <div class="lesson-meta">
+        <span class="badge-sm b-green">Módulo 01</span>
+        <span class="badge-sm b-gray">Iniciante</span>
+      </div>
+      <div class="lesson-title">Funções básicas</div>
+      <div class="lesson-desc">
+        Uma função é um bloco de código reutilizável que recebe entradas (parâmetros) e retorna um resultado. Em JavaScript, você pode declarar funções de várias formas.
+      </div>
+
+      <div class="concept-block">
+        <div class="concept-label">Exemplo</div>
+        <div class="concept-code">
+          <span class="kw">function</span> <span class="fn">saudacao</span><span class="pun">(</span><span class="var">nome</span><span class="pun">) {</span><br>
+          &nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Olá, "</span> <span class="pun">+</span> <span class="var">nome</span><span class="pun">;</span><br>
+          <span class="pun">}</span><br><br>
+          <span class="fn">saudacao</span><span class="pun">(</span><span class="str">"Ana"</span><span class="pun">);</span> <span class="cmt">// "Olá, Ana"</span>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-label">Sua tarefa</div>
+        <div class="task-text">
+          Escreva uma função chamada <code>soma</code> que recebe dois parâmetros, <code>a</code> e <code>b</code>, e retorna a soma deles.<br><br>
+          Em seguida, crie uma função <code>multiplica</code> que retorna o produto dos dois parâmetros.
+        </div>
+      </div>
+
+      <button class="hint-btn" id="hintBtn" onclick="toggleHint()">
+        <span>💡</span> Ver dica
+      </button>
+      <div class="hint-block" id="hintBlock">
+        Use a palavra-chave <strong>return</strong> para retornar o valor calculado. Lembre-se: uma função sem <code>return</code> retorna <code>undefined</code>.
+      </div>
+    </div>
+
+    <div class="panel-scroll" id="testsPane" style="display:none">
+      <div class="lesson-title" style="font-size:16px;margin-bottom:16px">Casos de teste</div>
+      <div id="testList"></div>
+    </div>
+  </div>
+
+  <!-- RESIZE HANDLE -->
+  <div class="resize-handle" id="resizer"></div>
+
+  <!-- RIGHT: IDE -->
+  <div class="right-panel">
+    <div class="ide-header">
+      <div class="file-tab active" id="fileTabName">exercicio-03.js</div>
+      <div class="ide-actions">
+        <button class="icon-btn ripple-btn" onclick="resetCode()" data-ripple="rgba(255,255,255,0.1)">↺ Resetar</button>
+        <button class="icon-btn-danger ripple-btn" onclick="clearOutput()" data-ripple="rgba(255,100,100,0.25)">Limpar tudo</button>
+        <button class="run-btn ripple-btn" onclick="runCode()" data-ripple="rgba(0,0,0,0.2)">▶ Executar</button>
+      </div>
+    </div>
+
+    <div class="editor-wrap">
+      <div class="line-numbers" id="lineNumbers"></div>
+      <div class="code-area" id="codeEditor" contenteditable="true" spellcheck="false" oninput="updateLineNumbers()"></div>
+    </div>
+
+    <div class="success-toast" id="successToast">
+      ✓ Todos os testes passaram! Bom trabalho.
+    </div>
+
+    <div class="output-panel">
+      <div class="output-header">
+        <span class="output-title">output</span>
+        <span class="output-status" id="outputStatus"></span>
+      </div>
+      <div class="output-body" id="outputBody">
+        <div class="out-line"><span class="out-muted">// Execute o código para ver o resultado</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const INITIAL_CODE = `// Exercício 03 — Funções básicas
+
+function soma(a, b) {
+  // seu código aqui
+}
+
+function multiplica(a, b) {
+  // seu código aqui
+}`;
+
+const TESTS = [
+  { desc: 'soma(2, 3) deve retornar 5',        fn: (s, m) => s(2, 3) === 5 },
+  { desc: 'soma(0, 0) deve retornar 0',        fn: (s, m) => s(0, 0) === 0 },
+  { desc: 'soma(-1, 1) deve retornar 0',       fn: (s, m) => s(-1, 1) === 0 },
+  { desc: 'multiplica(3, 4) deve retornar 12', fn: (s, m) => m(3, 4) === 12 },
+  { desc: 'multiplica(0, 99) deve retornar 0', fn: (s, m) => m(0, 99) === 0 },
+];
+
+let currentExercise = 3;
+const totalExercises = 12;
+let hintVisible = false;
+
+function init() {
+  const saved = localStorage.getItem('jslab-ex3-code');
+  document.getElementById('codeEditor').textContent = saved || INITIAL_CODE;
+  updateLineNumbers();
+  updateProgress();
+  renderTests([]);
+}
+
+function updateProgress() {
+  const pct = ((currentExercise - 1) / totalExercises) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = currentExercise + ' / ' + totalExercises;
+}
+
+function updateLineNumbers() {
+  const code = document.getElementById('codeEditor').textContent;
+  const lines = code.split('\n').length;
+  document.getElementById('lineNumbers').innerHTML = Array.from({ length: lines }, (_, i) =>
+    `<div class="ln">${i + 1}</div>`
+  ).join('');
+  localStorage.setItem('jslab-ex3-code', code);
+}
+
+function runCode() {
+  const code = document.getElementById('codeEditor').textContent;
+  const outputBody = document.getElementById('outputBody');
+  const outputStatus = document.getElementById('outputStatus');
+  outputBody.innerHTML = '';
+
+  let soma, multiplica;
+  const logs = [];
+  const fakeConsole = { log: (...args) => logs.push(args.join(' ')) };
+
+  try {
+    const fn = new Function('console', code + '\nreturn {soma, multiplica};');
+    const fns = fn(fakeConsole);
+    soma = fns.soma;
+    multiplica = fns.multiplica;
+  } catch (e) {
+    outputBody.innerHTML = `<div class="out-line"><span class="out-err">✗ SyntaxError: ${escHtml(e.message)}</span></div>`;
+    outputStatus.innerHTML = `<span class="status-err">Erro</span>`;
+    return;
+  }
+
+  logs.forEach(l => {
+    outputBody.innerHTML += `<div class="out-line"><span class="out-prompt">→</span><span class="out-val">${escHtml(l)}</span></div>`;
+  });
+
+  let passed = 0;
+  const results = TESTS.map(t => {
+    let ok = false, err = null;
+    try { ok = t.fn(soma || (() => {}), multiplica || (() => {})); } catch (e) { err = e.message; }
+    if (ok) passed++;
+    return { desc: t.desc, ok, err };
+  });
+
+  results.forEach(r => {
+    if (r.ok) {
+      outputBody.innerHTML += `<div class="out-line"><span class="out-ok">✓</span><span class="out-val" style="color:#666;font-size:11px"> ${escHtml(r.desc)}</span></div>`;
+    } else {
+      const msg = r.err ? ` (${escHtml(r.err)})` : '';
+      outputBody.innerHTML += `<div class="out-line"><span class="out-err">✗</span><span class="out-val" style="color:#666;font-size:11px"> ${escHtml(r.desc)}${msg}</span></div>`;
+    }
+  });
+
+  const allPassed = passed === TESTS.length;
+  outputStatus.innerHTML = allPassed
+    ? `<span class="status-ok">✓ ${passed}/${TESTS.length} testes</span>`
+    : `<span class="status-err">✗ ${passed}/${TESTS.length} testes</span>`;
+
+  renderTests(results);
+
+  if (allPassed) {
+    const toast = document.getElementById('successToast');
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 3500);
+  }
+}
+
+function clearOutput() {
+  document.getElementById('outputBody').innerHTML = '<div class="out-line"><span class="out-muted">// Output limpo.</span></div>';
+  document.getElementById('outputStatus').innerHTML = '';
+}
+
+function resetCode() {
+  document.getElementById('codeEditor').textContent = INITIAL_CODE;
+  updateLineNumbers();
+  clearOutput();
+}
+
+function renderTests(results) {
+  const container = document.getElementById('testList');
+  container.innerHTML = TESTS.map((t, i) => {
+    const r = results[i];
+    const color = !r ? '#444' : r.ok ? '#00ff88' : '#ff6b6b';
+    const icon  = !r ? '○' : r.ok ? '✓' : '✗';
+    return `<div style="display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid #1e1e1e;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:${color};flex-shrink:0">${icon}</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#666">${escHtml(t.desc)}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleHint() {
+  hintVisible = !hintVisible;
+  document.getElementById('hintBlock').classList.toggle('visible', hintVisible);
+  document.getElementById('hintBtn').innerHTML = hintVisible
+    ? '<span>💡</span> Esconder dica'
+    : '<span>💡</span> Ver dica';
+}
+
+function switchTab(btn, pane) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('lessonPane').style.display = pane === 'lesson' ? 'block' : 'none';
+  document.getElementById('testsPane').style.display  = pane === 'tests'  ? 'block' : 'none';
+}
+
+function nextExercise() {
+  if (currentExercise < totalExercises) { currentExercise++; updateProgress(); }
+}
+function prevExercise() {
+  if (currentExercise > 1) { currentExercise--; updateProgress(); }
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ── RIPPLE ────────────────────────────────────────────────────
+document.querySelectorAll('.ripple-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.5;
+    const x = e.clientX - rect.left - size / 2;
+    const y = e.clientY - rect.top  - size / 2;
+    const color = btn.dataset.ripple || 'rgba(255,255,255,0.15)';
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;background:${color};`;
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+  });
+});
+
+// ── RESIZE HANDLE ─────────────────────────────────────────────
+const resizer   = document.getElementById('resizer');
+const leftPanel = document.getElementById('leftPanel');
+let isResizing = false, startX, startW;
+
+resizer.addEventListener('mousedown', e => {
+  isResizing = true; startX = e.clientX; startW = leftPanel.offsetWidth;
+  document.body.style.cursor = 'col-resize';
+  document.body.style.userSelect = 'none';
+});
+document.addEventListener('mousemove', e => {
+  if (!isResizing) return;
+  const w = Math.max(280, Math.min(startW + e.clientX - startX, window.innerWidth * 0.65));
+  leftPanel.style.width = w + 'px';
+});
+document.addEventListener('mouseup', () => {
+  isResizing = false;
+  document.body.style.cursor = '';
+  document.body.style.userSelect = '';
+});
+
+// ── EDITOR KEYBINDINGS ────────────────────────────────────────
+document.getElementById('codeEditor').addEventListener('keydown', e => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const sel = window.getSelection();
+    const range = sel.getRangeAt(0);
+    const tab = document.createTextNode('  ');
+    range.insertNode(tab);
+    range.setStartAfter(tab);
+    range.setEndAfter(tab);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    updateLineNumbers();
+  }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    runCode();
+  }
+});
+
+init();
+</script>
+</body>
+</html>

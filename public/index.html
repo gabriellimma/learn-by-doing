@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSLab — Aprenda JavaScript fazendo.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #111;
+  --elevated: #1a1a1a;
+  --border:   #2a2a2a;
+  --border-s: #1e1e1e;
+  --fg:       #f0f0f0;
+  --fg-muted: #888;
+  --fg-faint: #444;
+  --accent:   #00ff88;
+  --accent-h: #00e676;
+  --mono:     'JetBrains Mono', monospace;
+  --sans:     'Inter', sans-serif;
+  --radius:   6px;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-s);
+  height: 56px; display: flex; align-items: center;
+  padding: 0 40px; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-badge {
+  width: 28px; height: 28px; background: var(--accent); border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-weight: 700; font-size: 12px; color: #000;
+}
+.nav-word { font-family: var(--mono); font-weight: 600; font-size: 16px; color: var(--fg); }
+.nav-cursor {
+  display: inline-block; width: 2px; height: 14px; background: var(--accent);
+  margin-left: 1px; border-radius: 1px; animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 14px; color: var(--fg-muted); text-decoration: none; transition: color 150ms; }
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  background: var(--accent); color: #000; border: none;
+  border-radius: var(--radius); padding: 8px 20px; cursor: pointer;
+  transition: background 150ms, transform 100ms;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--accent-h); }
+.nav-cta:active { transform: scale(0.97); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 100px 40px 80px; text-align: center; position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(0,255,136,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 760px; position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 32px; height: 1px;
+  background: rgba(0,255,136,0.3);
+}
+.hero-h1 {
+  font-family: var(--mono); font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700; line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--fg); margin-bottom: 24px;
+}
+.hero-h1 span { color: var(--accent); }
+.hero-sub {
+  font-family: var(--sans); font-size: 18px; color: var(--fg-muted);
+  line-height: 1.6; max-width: 520px; margin: 0 auto 44px;
+}
+.hero-actions {
+  display: flex; gap: 14px; justify-content: center;
+  align-items: center; flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--sans); font-size: 16px; font-weight: 600;
+  background: var(--accent); color: #000; border: none;
+  border-radius: var(--radius); padding: 14px 36px; cursor: pointer;
+  transition: background 150ms, transform 100ms;
+  text-decoration: none; display: inline-block;
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover  { background: var(--accent-h); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-ghost {
+  font-family: var(--sans); font-size: 15px; font-weight: 500;
+  background: transparent; color: var(--fg-muted);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px 28px; cursor: pointer;
+  transition: border-color 150ms, color 150ms;
+  text-decoration: none; display: inline-block;
+  position: relative; overflow: hidden;
+}
+.btn-ghost:hover { border-color: #555; color: var(--fg); }
+.hero-stat { display: flex; gap: 40px; justify-content: center; margin-top: 60px; }
+.stat { text-align: center; }
+.stat-val { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--accent); }
+.stat-lbl { font-size: 12px; color: var(--fg-faint); margin-top: 4px; letter-spacing: 0.04em; }
+
+/* code preview */
+.hero-code {
+  margin-top: 64px; background: var(--elevated);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; text-align: left;
+  max-width: 540px; margin-left: auto; margin-right: auto; position: relative;
+}
+.hc-bar {
+  background: var(--surface); padding: 10px 14px;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid var(--border-s);
+}
+.hc-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hc-title { font-family: var(--mono); font-size: 11px; color: var(--fg-faint); margin-left: 4px; }
+.hc-body { padding: 20px 24px; font-family: var(--mono); font-size: 13px; line-height: 1.85; }
+.kw { color: #ff79c6; } .fn { color: #50fa7b; } .str { color: #f1fa8c; }
+.num { color: #bd93f9; } .cmt { color: #6272a4; } .var { color: #8be9fd; } .pun { color: #cdd6f4; }
+.run-btn {
+  position: absolute; bottom: 14px; right: 14px;
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  background: var(--accent); color: #000; border: none; border-radius: 4px;
+  padding: 6px 14px; cursor: pointer; display: flex; align-items: center; gap: 5px;
+  transition: background 120ms;
+}
+.run-btn:hover { background: var(--accent-h); }
+
+/* ── SECTIONS ── */
+.section { padding: 96px 40px; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--mono); font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--fg); margin-bottom: 16px; line-height: 1.1;
+}
+.section-sub { font-size: 17px; color: var(--fg-muted); line-height: 1.6; max-width: 520px; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; }
+.step {
+  background: var(--elevated); border: 1px solid var(--border); padding: 32px;
+  position: relative; transition: border-color 200ms;
+}
+.step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.step:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+.step:hover { border-color: rgba(0,255,136,0.3); z-index: 1; }
+.step-num { font-family: var(--mono); font-size: 40px; font-weight: 700; color: rgba(0,255,136,0.15); line-height: 1; margin-bottom: 20px; }
+.step-title { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--fg); margin-bottom: 10px; }
+.step-desc { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+
+/* modules */
+.modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 48px; }
+.mod-card {
+  background: var(--elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  transition: border-color 200ms, background 200ms; cursor: pointer;
+}
+.mod-card:hover { border-color: rgba(0,255,136,0.35); background: rgba(0,255,136,0.02); }
+.mod-card.active { border-color: rgba(0,255,136,0.5); background: rgba(0,255,136,0.04); }
+.mod-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 10px; font-family: var(--mono); }
+.mod-name { font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--fg); margin-bottom: 8px; }
+.mod-desc { font-size: 13px; color: var(--fg-muted); line-height: 1.5; margin-bottom: 16px; }
+.mod-footer { display: flex; align-items: center; justify-content: space-between; }
+.badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 3px; }
+.b-green { background: rgba(0,255,136,0.12); color: var(--accent); border: 1px solid rgba(0,255,136,0.2); }
+.b-gray  { background: rgba(255,255,255,0.05); color: var(--fg-faint); border: 1px solid var(--border); }
+.mod-count { font-family: var(--mono); font-size: 11px; color: var(--fg-faint); }
+
+/* CTA band */
+.cta-band {
+  background: var(--surface); border-top: 1px solid var(--border-s); border-bottom: 1px solid var(--border-s);
+  padding: 80px 40px; text-align: center;
+}
+.cta-band h2 { font-family: var(--mono); font-size: clamp(28px, 4vw, 52px); font-weight: 700; letter-spacing: -0.02em; color: var(--fg); margin-bottom: 16px; line-height: 1.1; }
+.cta-band p { font-size: 17px; color: var(--fg-muted); margin-bottom: 36px; }
+
+/* footer */
+footer { padding: 40px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-s); }
+.footer-copy { font-size: 13px; color: var(--fg-faint); font-family: var(--mono); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: var(--fg-faint); text-decoration: none; transition: color 150ms; }
+.footer-links a:hover { color: var(--fg-muted); }
+
+/* ripple */
+.ripple-btn { position: relative; overflow: hidden; }
+.ripple-btn .ripple {
+  position: absolute; border-radius: 50%;
+  transform: scale(0); animation: ripple-anim 450ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+/* fade-up on load */
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.hero-inner > * { animation: fadeUp 0.5s ease both; }
+.hero-eyebrow    { animation-delay: 0.05s; }
+.hero-h1         { animation-delay: 0.12s; }
+.hero-sub        { animation-delay: 0.20s; }
+.hero-actions    { animation-delay: 0.28s; }
+.hero-stat       { animation-delay: 0.36s; }
+.hero-code       { animation-delay: 0.44s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-badge">JS</div>
+    <span class="nav-word">lab<span class="nav-cursor"></span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#">Entrar</a>
+  </div>
+  <a class="nav-cta ripple-btn" href="learning.html" data-ripple="rgba(0,0,0,0.15)">Comece agora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">aprenda javascript</div>
+    <h1 class="hero-h1">Aprenda JavaScript<br><span>fazendo.</span></h1>
+    <p class="hero-sub">Exercícios práticos, do zero ao avançado. Sem vídeo, sem enrolação — só você e o código.</p>
+    <div class="hero-actions">
+      <a class="btn-primary ripple-btn" href="learning.html" data-ripple="rgba(0,0,0,0.2)">Comece agora</a>
+      <a class="btn-ghost ripple-btn" href="#modulos" data-ripple="rgba(255,255,255,0.08)">Ver módulos</a>
+    </div>
+    <div class="hero-stat">
+      <div class="stat"><div class="stat-val">120+</div><div class="stat-lbl">exercícios</div></div>
+      <div class="stat"><div class="stat-val">12</div><div class="stat-lbl">módulos</div></div>
+      <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">pré-requisitos</div></div>
+    </div>
+    <div class="hero-code">
+      <div class="hc-bar">
+        <div class="hc-dot" style="background:#ff5f57"></div>
+        <div class="hc-dot" style="background:#febc2e"></div>
+        <div class="hc-dot" style="background:#28c840"></div>
+        <span class="hc-title">exercicio-01.js</span>
+      </div>
+      <div class="hc-body">
+        <span class="cmt">// Escreva uma função que some dois números</span><br>
+        <span class="kw">function</span> <span class="fn">soma</span><span class="pun">(</span><span class="var">a</span><span class="pun">,</span> <span class="var">b</span><span class="pun">) {</span><br>
+        &nbsp;&nbsp;<span class="cmt">// seu código aqui</span><br>
+        &nbsp;&nbsp;<span class="kw">return</span> <span class="var">a</span> <span class="pun">+</span> <span class="var">b</span><span class="pun">;</span><br>
+        <span class="pun">}</span>
+      </div>
+      <button class="run-btn" id="heroRunBtn">▶ Executar</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div id="como-funciona" style="border-top: 1px solid #1e1e1e;">
+  <div class="section">
+    <div class="section-label">como funciona</div>
+    <div class="section-title">Leia. Entenda. Code.</div>
+    <div class="section-sub">Cada exercício é pequeno e focado. Você lê a explicação, escreve o código, e vê o resultado na hora.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Leia o enunciado</div>
+        <div class="step-desc">Cada exercício explica o conceito com exemplos claros e concisos, sem enrolação.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Escreva o código</div>
+        <div class="step-desc">Uma IDE no browser, sem configuração. Escreva, edite e itere diretamente na tela.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Execute e avance</div>
+        <div class="step-desc">Seus testes rodam no instante. Acertou? Próximo. Errou? Entenda o erro e tente de novo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<div id="modulos" style="border-top: 1px solid #1e1e1e; background: var(--surface);">
+  <div class="section">
+    <div class="section-label">módulos</div>
+    <div class="section-title">Do zero ao avançado.</div>
+    <div class="section-sub">Cada módulo aprofunda um conceito. Siga a ordem ou pule para o que precisa.</div>
+    <div class="modules-grid">
+      <div class="mod-card active">
+        <div class="mod-label">Módulo 01</div>
+        <div class="mod-name">Fundamentos</div>
+        <div class="mod-desc">Variáveis, tipos de dados, operadores e estruturas básicas de controle.</div>
+        <div class="mod-footer"><span class="badge b-green">Disponível</span><span class="mod-count">12 exercícios</span></div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-label">Módulo 02</div>
+        <div class="mod-name">Funções</div>
+        <div class="mod-desc">Declaração, expressão, arrow functions, escopo e closures.</div>
+        <div class="mod-footer"><span class="badge b-green">Disponível</span><span class="mod-count">10 exercícios</span></div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-label">Módulo 03</div>
+        <div class="mod-name">Arrays</div>
+        <div class="mod-desc">map, filter, reduce, find e manipulação de listas.</div>
+        <div class="mod-footer"><span class="badge b-gray">Em breve</span><span class="mod-count">14 exercícios</span></div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-label">Módulo 04</div>
+        <div class="mod-name">Objetos</div>
+        <div class="mod-desc">Propriedades, métodos, desestruturação e spread.</div>
+        <div class="mod-footer"><span class="badge b-gray">Em breve</span><span class="mod-count">11 exercícios</span></div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-label">Módulo 05</div>
+        <div class="mod-name">Assíncrono</div>
+        <div class="mod-desc">Callbacks, Promises, async/await e tratamento de erros.</div>
+        <div class="mod-footer"><span class="badge b-gray">Em breve</span><span class="mod-count">9 exercícios</span></div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-label">Módulo 06</div>
+        <div class="mod-name">DOM</div>
+        <div class="mod-desc">Seleção de elementos, eventos e manipulação do HTML.</div>
+        <div class="mod-footer"><span class="badge b-gray">Em breve</span><span class="mod-count">13 exercícios</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Pronto para começar?</h2>
+  <p>Seu primeiro exercício leva menos de 5 minutos. Sem cadastro necessário.</p>
+  <a class="btn-primary ripple-btn" href="learning.html" data-ripple="rgba(0,0,0,0.2)">Comece agora — é grátis</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 JSLab</div>
+  <div class="footer-links">
+    <a href="#">GitHub</a>
+    <a href="#">Twitter</a>
+    <a href="#">Contato</a>
+  </div>
+</footer>
+
+<script>
+  // ripple effect on all .ripple-btn elements
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.5;
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top  - size / 2;
+      const color = btn.dataset.ripple || 'rgba(255,255,255,0.15)';
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;background:${color};`;
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+  });
+
+  // hero demo run button
+  document.getElementById('heroRunBtn').addEventListener('click', function() {
+    this.textContent = '▶ 5';
+    setTimeout(() => { this.textContent = '▶ Executar'; }, 1500);
+  });
+</script>
+</body>
+</html>
