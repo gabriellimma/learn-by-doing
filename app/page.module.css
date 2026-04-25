@@ -131,7 +131,8 @@
 .step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
 .step:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
 .step:hover { border-color: rgba(0,255,136,0.3); z-index: 1; }
-.stepNum { font-family: var(--mono); font-size: 40px; font-weight: 700; color: rgba(0,255,136,0.15); line-height: 1; margin-bottom: 20px; }
+.step:hover .stepNum { color: rgba(0,255,136,0.3); }
+.stepNum { font-family: var(--mono); font-size: 40px; font-weight: 700; color: rgba(0,255,136,0.15); line-height: 1; margin-bottom: 20px; transition: color 200ms; }
 .stepTitle { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--fg); margin-bottom: 10px; }
 .stepDesc { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
 
@@ -144,6 +145,7 @@
 }
 .modCard:hover { border-color: rgba(0,255,136,0.35); background: rgba(0,255,136,0.02); }
 .modCardActive { border-color: rgba(0,255,136,0.5); background: rgba(0,255,136,0.04); }
+.modulesGrid:has(.modCard:hover) .modCardActive:not(:hover) { border-color: var(--border); background: var(--elevated); }
 .modLabel { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 10px; font-family: var(--mono); }
 .modName { font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--fg); margin-bottom: 8px; }
 .modDesc { font-size: 13px; color: var(--fg-muted); line-height: 1.5; margin-bottom: 16px; }
