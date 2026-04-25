@@ -1,66 +1,45 @@
-# External Integrations
+# INTEGRATIONS.md — External Integrations
+_Last updated: 2026-04-25_
 
-**Analysis Date:** 2026-04-25
+## External Services
 
-## APIs & External Services
+| Service | Type | Usage | Files |
+|---------|------|-------|-------|
+| Google Fonts | CDN | JetBrains Mono + Inter font loading | All HTML files (link tag) |
 
-**Not detected** - No external API integrations configured
+## Databases
 
-## Data Storage
+None. No database. State is persisted only in browser `localStorage`.
 
-**Databases:**
-- Not detected - No database integrations present
+## Auth
 
-**File Storage:**
-- Local filesystem only - No external file storage services integrated
+None. No authentication. The platform is described as "sem cadastro necessário" (no sign-up required).
 
-**Caching:**
-- Not detected
+## APIs
 
-## Authentication & Identity
+None currently integrated. No HTTP calls to backend APIs.
 
-**Auth Provider:**
-- Not applicable - No authentication mechanisms implemented
+## Analytics / Monitoring
 
-**Implementation:**
-- Not configured
+None.
 
-## Monitoring & Observability
+## Payment / Billing
 
-**Error Tracking:**
-- Not detected
+None.
 
-**Logs:**
-- Console only (implicit default) - No dedicated logging framework configured
+## Build / CI
 
-## CI/CD & Deployment
+None configured. No CI pipeline, no deployment scripts.
 
-**Hosting:**
-- Not configured
+## localStorage Keys
 
-**CI Pipeline:**
-- Not detected - No CI/CD configuration files present
+| Key | Value | Set In |
+|-----|-------|--------|
+| `jslab-ex3-code` | User's editor code for exercise 3 | `public/learning.html` |
 
-## Environment Configuration
+## Future Integration Points
 
-**Required env vars:**
-- None - No environment variables defined or required
-
-**Secrets location:**
-- Not applicable - No secrets management configured
-
-## Webhooks & Callbacks
-
-**Incoming:**
-- Not configured
-
-**Outgoing:**
-- Not configured
-
-## External Service Dependencies
-
-- None detected - This is a minimal starter project with zero external dependencies
-
----
-
-*Integration audit: 2026-04-25*
+The prototype references `learning.html` as the CTA destination from the landing page. Real implementation will need:
+- Backend or static data layer for exercise content
+- User progress persistence (currently only localStorage for exercise 3)
+- Potentially: auth, progress sync, leaderboard

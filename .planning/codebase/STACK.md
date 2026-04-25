@@ -1,68 +1,54 @@
-# Technology Stack
+# STACK.md — Technology Stack
+_Last updated: 2026-04-25_
 
-**Analysis Date:** 2026-04-25
+## Runtime & Language
 
-## Languages
+| Layer | Technology |
+|-------|-----------|
+| Language | HTML5, CSS3, vanilla JavaScript (ES2020+) |
+| Runtime | Browser (no server-side runtime) |
+| Module system | None (plain scripts, `commonjs` declared in package.json but unused) |
+| Package manager | npm (no dependencies installed) |
 
-**Primary:**
-- JavaScript - Project configured for CommonJS modules (defined in `package.json`)
+## Project Structure Type
 
-## Runtime
+**Static site** — pure HTML/CSS/JS with no build step, no bundler, no framework. Files are served directly from `public/`.
 
-**Environment:**
-- Node.js - Version not specified in project configuration
+## Dependencies
 
-**Package Manager:**
-- npm - Inferred from `package.json` presence
-- Lockfile: Not detected
+`package.json` declares no runtime or dev dependencies. The project relies entirely on CDN-loaded resources:
 
-## Frameworks
+| Resource | Source | Purpose |
+|----------|--------|---------|
+| JetBrains Mono | `fonts.googleapis.com` | Display + code font |
+| Inter | `fonts.googleapis.com` | Body/UI font |
 
-**Core:**
-- Not detected - Minimal starter project with no framework dependencies
+## Configuration Files
 
-**Testing:**
-- Not configured - Test script defaults to error message in `package.json`
+| File | Purpose |
+|------|---------|
+| `package.json` | Minimal npm manifest — name, version, license only. No scripts beyond a stub `test`. |
 
-**Build/Dev:**
-- Not detected
+## Browser APIs Used
 
-## Key Dependencies
+- `localStorage` — persists editor code across sessions (`jslab-ex3-code` key)
+- `contenteditable` — in-browser code editor
+- `new Function()` — sandboxed code execution for running user exercises
+- `window.getSelection()` / `Range` — Tab key indentation in editor
+- CSS `backdrop-filter` — frosted-glass nav
+- CSS custom properties (variables) throughout
 
-**Critical:**
-- No dependencies configured - `package.json` contains no `dependencies` or `devDependencies` fields
+## Fonts & Assets
 
-**Infrastructure:**
-- No infrastructure dependencies detected
+| Asset | Path |
+|-------|------|
+| Logo SVG | `public/assets/logo.svg` |
+| Google Fonts | CDN (JetBrains Mono 400/500/600/700, Inter 400/500/600/700) |
 
-## Configuration
+## CSS Approach
 
-**Environment:**
-- No environment configuration detected
-- No `.env` file present
-
-**Build:**
-- No build configuration files detected (`tsconfig.json`, `webpack.config.js`, `vite.config.ts`, `babel.config.js`, etc.)
-
-## Platform Requirements
-
-**Development:**
-- Node.js runtime required
-- npm or compatible package manager
-
-**Production:**
-- Node.js runtime required
-- Minimal footprint - no build process currently configured
-
-## Entry Point
-
-- `index.js` - Referenced as main entry point in `package.json`, but file not present in repository
-
-## Project Type
-
-- CommonJS module project
-- Minimal learning/starter repository with no active dependencies or framework setup
-
----
-
-*Stack analysis: 2026-04-25*
+- Inline `<style>` blocks per HTML file (no external framework)
+- Shared token file: `public/styles.css` (design system variables, button/badge/card base styles)
+- CSS custom properties for all design tokens (colors, spacing, typography, radii)
+- No preprocessor (no Sass/Less)
+- No utility framework (no Tailwind)
