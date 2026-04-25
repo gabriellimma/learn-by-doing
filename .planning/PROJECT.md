@@ -1,5 +1,11 @@
 # JSLab
 
+## Current Milestone: v1.0 Next.js Rebuild
+
+**Goal:** Rebuild the static HTML prototype into a Next.js + React application.
+
+**Target features:**
+- Rebuild the prototype in Next.js + React (replace static HTML with real component architecture)
 ## What This Is
 
 JSLab is a teaching-first coding platform for complete beginners. Users learn JavaScript (and eventually Python) by completing many short, focused exercises organized by topic — no competitive ranking, no friction, just learn by doing. The experience runs entirely in the browser with no account required.
