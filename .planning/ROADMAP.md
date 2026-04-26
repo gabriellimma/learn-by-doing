@@ -1,6 +1,6 @@
 # Roadmap
 
-**5 phases** | **11 requirements mapped** | All covered ✓
+**9 phases** | **14 requirements mapped** | All covered ✓
 
 | # | Phase | Goal | Requirements | Success Criteria |
 |---|-------|------|--------------|------------------|
@@ -8,7 +8,11 @@
 | 2 | IDE UI & CodeMirror Setup | Build split-pane UI and integrate CodeMirror 6. | IDE-01 | 3 |
 | 3 | Sandbox Execution Engine | Implement Web Worker for safe JS execution. | IDE-02, IDE-03 | 3 |
 | 4 | Curriculum Data Layer & Navigation | Decouple content and build topic/exercise routing. | CURR-01, CURR-02, CURR-03 | 3 |
-| 5 | Local Storage Progress Tracking | Persist progress to local storage. | PROG-01, PROG-02 | 3 |
+| 5 | Local Storage Progress Tracking | Persist progress to local storage. | PROG-01, PROG-02 | 4 | ✓ |
+| 6 | Completion Popup & Module 02 | Success modal UI and 10 Condicionais lessons. | CURR-04, CURR-05 | 3 |
+| 7 | Module 03: Loops | 10 lessons on loops (for, while, for...of). | CURR-06 | 1 |
+| 8 | Module 04: Arrays | 10 lessons on arrays and array methods. | CURR-07 | 1 |
+| 9 | Module 05: Objetos | 10 lessons on objects and properties. | CURR-08 | 1 |
 
 ## Phase Details
 
@@ -50,13 +54,45 @@ Plans:
 2. Next/Prev buttons successfully navigate between exercises.
 3. Users can jump directly into any topic via the topic overview page.
 
-### Phase 5: Local Storage Progress Tracking
+### Phase 5: Local Storage Progress Tracking ✓
 **Goal**: Persist user progress so they can resume learning.
 **Requirements**: PROG-01, PROG-02
 **Success Criteria**:
 1. Completing an exercise successfully saves its status to `localStorage`.
 2. Refreshing the page retains the completed state.
 3. Topic overview page shows accurate completion indicators.
+4. "Testes" tab provides real-time visual feedback (green/red cards) with error details.
+
+### Phase 6: Completion Popup & Module 02
+**Goal**: Success modal UI and 10 Condicionais lessons.
+**Requirements**: CURR-04, CURR-05
+**Success Criteria**:
+1. Modal appears with "Next Lesson" and "Close" buttons on completion.
+2. 10 high-quality lessons added for Condicionais (pt-BR).
+3. "Intermediário" difficulty level introduced.
+
+### Phase 7: Module 03: Loops
+**Goal**: 10 lessons on loops.
+**Success Criteria**:
+1. 10 lessons covering `for`, `while`, and `for...of`.
+
+### Phase 8: Module 04: Arrays
+**Goal**: 10 lessons on arrays.
+**Success Criteria**:
+1. 10 lessons covering methods like `map`, `filter`, `push`, etc.
+
+### Phase 9: Module 05: Objetos
+**Goal**: 10 lessons on objects.
+**Success Criteria**:
+1. 10 lessons covering keys, values, and access.
+
+## Backlog
+
+### Phase 999.1: Solution Persistence (BACKLOG) ✓
+
+**Goal:** Save user's correct code to localStorage so it persists when they revisit a finished lesson.
+**Requirements:** PROG-03
+**Status:** Completed
 
 ## Todos
 

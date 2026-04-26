@@ -1,61 +1,76 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import styles from "./page.module.css";
-import Topbar from "@/components/ide/Topbar";
-import LeftPanel from "@/components/ide/LeftPanel";
-import RightPanel from "@/components/ide/RightPanel";
+import { curriculum } from "@/lib/curriculum";
+import { useProgress } from "@/context/ProgressContext";
 
-export default function LearningPage() {
-  const [leftWidth, setLeftWidth] = useState(42); // percentage
-  const isResizing = useRef(false);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isResizing.current) return;
-      const newWidth = (e.clientX / window.innerWidth) * 100;
-      // Constrain between 20% and 65%
-      if (newWidth > 20 && newWidth < 65) {
-        setLeftWidth(newWidth);
-      }
-    };
-
-    const handleMouseUp = () => {
-      if (isResizing.current) {
-        isResizing.current = false;
-        document.body.style.cursor = "";
-        document.body.style.userSelect = "";
-      }
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseup", handleMouseUp);
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, []);
-
-  const handleMouseDown = () => {
-    isResizing.current = true;
-    document.body.style.cursor = "col-resize";
-    document.body.style.userSelect = "none";
-  };
+export default function TopicOverviewPage() {
+  const { isLessonCompleted } = useProgress();
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--fg)" }}>
-      <Topbar />
-      
-      <div className={styles.main}>
-        <div style={{ width: `${leftWidth}%`, flexShrink: 0, borderRight: "1px solid var(--border-s)", display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--surface)" }}>
-          <LeftPanel />
+    <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "auto", background: "var(--bg)", color: "var(--fg)" }}>
+      {/* Simple Topbar for overview */}
+      <div className={styles.topbar}>
+        <Link className={styles.logo} href="/">
+          <div className={styles.logoBadge}>JS</div>
+          <span className={styles.logoWord}>lab</span>
+        </Link>
+        <div className={styles.dividerV}></div>
+        <div className={styles.modulePath}>
+          <span className={styles.cur}>Visão Geral do Currículo</span>
         </div>
+      </div>
 
-        <div className={styles.resizeHandle} onMouseDown={handleMouseDown}></div>
+      <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 20px", width: "100%" }}>
+        <h1 style={{ fontFamily: "var(--mono)", fontSize: "32px", marginBottom: "40px", color: "var(--fg)" }}>
+          Trilha de Aprendizado
+        </h1>
 
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--bg)", position: "relative" }}>
-          <RightPanel />
+        <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+          {curriculum.map((mod) => (
+            <div key={mod.id} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: "24px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+                <h2 style={{ fontFamily: "var(--mono)", fontSize: "20px", color: "var(--fg)", margin: 0 }}>
+                  {mod.title}
+                </h2>
+                <span className={`${styles.badgeSm} ${styles.bGray}`}>{mod.difficulty}</span>
+              </div>
+              
+              <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "var(--border-s)" }}>
+                {mod.lessons.map((lesson, idx) => (
+                  <Link 
+                    key={lesson.id} 
+                    href={`/learning/${mod.id}/${lesson.id}`}
+                    style={{ 
+                      display: "flex", 
+                      alignItems: "center", 
+                      gap: "16px", 
+                      padding: "16px", 
+                      background: "var(--surface)",
+                      textDecoration: "none",
+                      transition: "background 150ms"
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = "rgba(255,255,255,0.02)"}
+                    onMouseLeave={(e) => e.currentTarget.style.background = "var(--surface)"}
+                  >
+                    <div style={{ fontFamily: "var(--mono)", color: "var(--fg-faint)", fontSize: "14px", width: "32px" }}>
+                      {String(idx + 1).padStart(2, '0')}
+                    </div>
+                    <div style={{ color: "var(--fg)", fontSize: "15px", fontWeight: 500 }}>
+                      {lesson.title}
+                      {isLessonCompleted(lesson.id) && (
+                        <span style={{ marginLeft: "8px", color: "var(--accent)", fontSize: "14px" }}>✓</span>
+                      )}
+                    </div>
+                    <div style={{ marginLeft: "auto", color: "var(--accent)", fontFamily: "var(--mono)", fontSize: "12px" }}>
+                      {isLessonCompleted(lesson.id) ? "Revisar →" : "Acessar →"}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

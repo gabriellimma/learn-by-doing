@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Sandbox Execution Engine (Phase 3)', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to the learning page
-    await page.goto('http://localhost:3000/learning');
+    // Navigate to a specific lesson page
+    await page.goto('http://localhost:3000/learning/m1/l1');
     
     // Wait for the editor to be visible to ensure hydration is complete
     await expect(page.locator('.cm-content')).toBeVisible();

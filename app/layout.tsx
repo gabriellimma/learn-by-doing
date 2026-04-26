@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { ProgressProvider } from "@/context/ProgressContext";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,7 +25,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${jetBrainsMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ProgressProvider>
+          {children}
+        </ProgressProvider>
+      </body>
     </html>
   );
 }

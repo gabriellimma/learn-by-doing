@@ -4,16 +4,6 @@ import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { EditorView } from "@codemirror/view";
 
-const INITIAL_CODE = `// Exercício 03 — Funções básicas
-
-function soma(a, b) {
-  // seu código aqui
-}
-
-function multiplica(a, b) {
-  // seu código aqui
-}`;
-
 const customTheme = EditorView.theme({
   "&": {
     backgroundColor: "transparent !important",
@@ -52,13 +42,19 @@ const customTheme = EditorView.theme({
   }
 });
 
-export default function CodeEditor() {
+interface CodeEditorProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export default function CodeEditor({ value, onChange }: CodeEditorProps) {
   return (
     <div style={{ flex: 1, overflow: "auto", position: "relative", minHeight: 0 }}>
       <CodeMirror
-        value={INITIAL_CODE}
+        value={value}
         height="100%"
         extensions={[javascript(), customTheme]}
+        onChange={onChange}
         basicSetup={{
           lineNumbers: true,
           highlightActiveLineGutter: true,

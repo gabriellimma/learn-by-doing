@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 import styles from "@/app/learning/page.module.css";
+import { Module, Lesson } from "@/lib/curriculum";
 
-export default function LeftPanel() {
+interface LeftPanelProps {
+  module: Module;
+  lesson: Lesson;
+  testResults?: { passed: boolean; error?: string }[] | null;
+}
+
+export default function LeftPanel({ module, lesson, testResults }: LeftPanelProps) {
   const [activeTab, setActiveTab] = useState<"lesson" | "tests">("lesson");
   const [hintVisible, setHintVisible] = useState(false);
 
@@ -27,29 +34,27 @@ export default function LeftPanel() {
       {activeTab === "lesson" && (
         <div className={styles.panelScroll}>
           <div className={styles.lessonMeta}>
-            <span className={`${styles.badgeSm} ${styles.bGreen}`}>Módulo 01</span>
-            <span className={`${styles.badgeSm} ${styles.bGray}`}>Iniciante</span>
+            <span className={`${styles.badgeSm} ${styles.bGreen}`}>{module.title}</span>
+            <span className={`${styles.badgeSm} ${styles.bGray}`}>{module.difficulty}</span>
           </div>
-          <div className={styles.lessonTitle}>Funções básicas</div>
+          <div className={styles.lessonTitle}>{lesson.title}</div>
           <div className={styles.lessonDesc}>
-            Uma função é um bloco de código reutilizável que recebe entradas (parâmetros) e retorna um resultado. Em JavaScript, você pode declarar funções de várias formas.
+            {lesson.description}
           </div>
 
-          <div className={styles.conceptBlock}>
-            <div className={styles.conceptLabel}>Exemplo</div>
-            <div className={styles.conceptCode}>
-              <span style={{ color: "#ff79c6" }}>function</span> <span style={{ color: "#50fa7b" }}>saudacao</span><span style={{ color: "#cdd6f4" }}>(</span><span style={{ color: "#8be9fd" }}>nome</span><span style={{ color: "#cdd6f4" }}>) {"{"}</span><br />
-              &nbsp;&nbsp;<span style={{ color: "#ff79c6" }}>return</span> <span style={{ color: "#f1fa8c" }}>"Olá, "</span> <span style={{ color: "#cdd6f4" }}>+</span> <span style={{ color: "#8be9fd" }}>nome</span><span style={{ color: "#cdd6f4" }}>;</span><br />
-              <span style={{ color: "#cdd6f4" }}>{"}"}</span><br /><br />
-              <span style={{ color: "#50fa7b" }}>saudacao</span><span style={{ color: "#cdd6f4" }}>(</span><span style={{ color: "#f1fa8c" }}>"Ana"</span><span style={{ color: "#cdd6f4" }}>);</span> <span style={{ color: "#6272a4" }}>// "Olá, Ana"</span>
+          {lesson.exampleCode && (
+            <div className={styles.conceptBlock}>
+              <div className={styles.conceptLabel}>Exemplo</div>
+              <pre className={styles.conceptCode} style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
+                <code>{lesson.exampleCode}</code>
+              </pre>
             </div>
-          </div>
+          )}
 
           <div className={styles.taskBlock}>
             <div className={styles.taskLabel}>Sua tarefa</div>
-            <div className={styles.taskText}>
-              Escreva uma função chamada <code>soma</code> que recebe dois parâmetros, <code>a</code> e <code>b</code>, e retorna a soma deles.<br /><br />
-              Em seguida, crie uma função <code>multiplica</code> que retorna o produto dos dois parâmetros.
+            <div className={styles.taskText} style={{ whiteSpace: 'pre-wrap' }}>
+              {lesson.taskDescription}
             </div>
           </div>
 
@@ -58,7 +63,7 @@ export default function LeftPanel() {
           </button>
           
           <div className={`${styles.hintBlock} ${hintVisible ? styles.hintBlockVisible : ""}`}>
-            Use a palavra-chave <strong>return</strong> para retornar o valor calculado. Lembre-se: uma função sem <code>return</code> retorna <code>undefined</code>.
+            {lesson.hint}
           </div>
         </div>
       )}
@@ -67,17 +72,69 @@ export default function LeftPanel() {
         <div className={styles.panelScroll}>
           <div className={styles.lessonTitle} style={{ fontSize: "16px", marginBottom: "16px" }}>Casos de teste</div>
           
-          {/* Static mocks for now */}
-          <div style={{ display: "flex", gap: "10px", alignItems: "baseline", padding: "10px 0", borderBottom: "1px solid #1e1e1e" }}>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "14px", color: "#444", flexShrink: 0 }}>○</span>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "12px", color: "#666" }}>soma(2, 3) deve retornar 5</span>
-          </div>
-          <div style={{ display: "flex", gap: "10px", alignItems: "baseline", padding: "10px 0", borderBottom: "1px solid #1e1e1e" }}>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "14px", color: "#444", flexShrink: 0 }}>○</span>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "12px", color: "#666" }}>multiplica(3, 4) deve retornar 12</span>
-          </div>
+          {lesson.testCases.map((test, index) => {
+            const result = testResults?.[index];
+            const isPassed = result?.passed;
+            const isFailed = result && !result.passed;
+            
+            return (
+              <div key={index} style={{ 
+                display: "flex", 
+                gap: "12px", 
+                alignItems: "flex-start", 
+                padding: "12px", 
+                marginBottom: "8px",
+                borderRadius: "6px",
+                background: isPassed ? "rgba(0, 255, 136, 0.05)" : isFailed ? "rgba(255, 68, 68, 0.05)" : "transparent",
+                border: `1px solid ${isPassed ? "rgba(0, 255, 136, 0.2)" : isFailed ? "rgba(255, 68, 68, 0.2)" : "#1e1e1e"}`,
+                transition: "all 0.2s ease"
+              }}>
+                <div style={{ 
+                  width: "20px", 
+                  height: "20px", 
+                  borderRadius: "50%", 
+                  display: "flex", 
+                  alignItems: "center", 
+                  justifyContent: "center",
+                  background: isPassed ? "var(--accent)" : isFailed ? "#ff4444" : "#1e1e1e",
+                  color: isPassed || isFailed ? "#000" : "#666",
+                  fontSize: "12px",
+                  fontWeight: "bold",
+                  flexShrink: 0,
+                  marginTop: "1px"
+                }}>
+                  {isPassed ? "✓" : isFailed ? "✕" : index + 1}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                  <div style={{ 
+                    fontFamily: "var(--mono)", 
+                    fontSize: "13px", 
+                    color: isPassed ? "var(--accent)" : isFailed ? "#ff4444" : "var(--fg-faint)",
+                    fontWeight: isPassed || isFailed ? 500 : 400
+                  }}>
+                    {test.description}
+                  </div>
+                  {isFailed && result.error && (
+                    <div style={{ 
+                      fontSize: "11px", 
+                      color: "#ff4444", 
+                      opacity: 0.8,
+                      fontFamily: "var(--mono)",
+                      padding: "4px 8px",
+                      background: "rgba(255, 68, 68, 0.1)",
+                      borderRadius: "4px",
+                      marginTop: "4px"
+                    }}>
+                      {result.error}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
   );
 }
+
