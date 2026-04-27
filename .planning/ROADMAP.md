@@ -1,18 +1,21 @@
 # Roadmap
 
-**9 phases** | **14 requirements mapped** | All covered ✓
+**12 phases** | **14 requirements mapped** | All covered ✓
 
 | # | Phase | Goal | Requirements | Success Criteria |
 |---|-------|------|--------------|------------------|
 | 1 | Next.js Foundation & Landing Page | Setup Next.js, port CSS tokens, build landing page. | PLAT-01, PLAT-02, PLAT-03 | 3 |
 | 2 | IDE UI & CodeMirror Setup | Build split-pane UI and integrate CodeMirror 6. | IDE-01 | 3 |
 | 3 | Sandbox Execution Engine | Implement Web Worker for safe JS execution. | IDE-02, IDE-03 | 3 |
-| 4 | Curriculum Data Layer & Navigation | Decouple content and build topic/exercise routing. | CURR-01, CURR-02, CURR-03 | 3 |
+| 4 | Curriculum Data Layer & Navigation | Decouple content and build topic/exercise routing. | CURR-01, CURR-02, CURR-03 | 3 | ✓ |
 | 5 | Local Storage Progress Tracking | Persist progress to local storage. | PROG-01, PROG-02 | 4 | ✓ |
-| 6 | Completion Popup & Module 02 | Success modal UI and 10 Condicionais lessons. | CURR-04, CURR-05 | 3 |
+| 6 | Completion Popup & Module 02 | Success modal UI and 10 Condicionais lessons. | CURR-04, CURR-05 | 3 | ✓ |
 | 7 | Module 03: Loops | 10 lessons on loops (for, while, for...of). | CURR-06 | 1 |
 | 8 | Module 04: Arrays | 10 lessons on arrays and array methods. | CURR-07 | 1 |
 | 9 | Module 05: Objetos | 10 lessons on objects and properties. | CURR-08 | 1 |
+| 10 | Phase 1 Missing Plans | Create missing plans for Phase 1. | PLAT-01, PLAT-02, PLAT-03 | 1 |
+| 11 | Phase 2 Missing Plans | Create missing plans for Phase 2. | IDE-01 | 1 |
+| 12 | Solution Persistence | Save correct code per lesson. | PROG-03 | 1 | ✓ |
 
 ## Phase Details
 
@@ -81,18 +84,28 @@ Plans:
 **Success Criteria**:
 1. 10 lessons covering methods like `map`, `filter`, `push`, etc.
 
-### Phase 9: Module 05: Objetos
-**Goal**: 10 lessons on objects.
+### Phase 10: Phase 1 Missing Plans
+**Goal**: Create plans for Phase 1 — Next.js Foundation & Landing Page.
+**Source phase**: Phase 1
 **Success Criteria**:
-1. 10 lessons covering keys, values, and access.
+1. PLAN.md files exist for all Phase 1 work.
+
+### Phase 11: Phase 2 Missing Plans
+**Goal**: Create plans for Phase 2 — IDE UI & CodeMirror Setup.
+**Source phase**: Phase 2
+**Success Criteria**:
+1. PLAN.md files exist for all Phase 2 work.
+
+### Phase 12: Solution Persistence ✓
+**Goal**: Save user's correct code to localStorage so it persists when they revisit a finished lesson.
+**Requirements**: PROG-03
+**Status**: Completed
+**Success Criteria**:
+1. Correct code saved per lesson.
 
 ## Backlog
 
-### Phase 999.1: Solution Persistence (BACKLOG) ✓
-
-**Goal:** Save user's correct code to localStorage so it persists when they revisit a finished lesson.
-**Requirements:** PROG-03
-**Status:** Completed
+No items in backlog.
 
 ## Todos
 
