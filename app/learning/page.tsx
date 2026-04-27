@@ -59,12 +59,12 @@ export default function TopicOverviewPage() {
                     </div>
                     <div style={{ color: "var(--fg)", fontSize: "15px", fontWeight: 500 }}>
                       {lesson.title}
-                      {isLessonCompleted(lesson.id) && (
+                      {isLessonCompleted(`${mod.id}:${lesson.id}`) && (
                         <span style={{ marginLeft: "8px", color: "var(--accent)", fontSize: "14px" }}>✓</span>
                       )}
                     </div>
                     <div style={{ marginLeft: "auto", color: "var(--accent)", fontFamily: "var(--mono)", fontSize: "12px" }}>
-                      {isLessonCompleted(lesson.id) ? "Revisar →" : "Acessar →"}
+                      {isLessonCompleted(`${mod.id}:${lesson.id}`) ? "Revisar →" : "Acessar →"}
                     </div>
                   </Link>
                 ))}

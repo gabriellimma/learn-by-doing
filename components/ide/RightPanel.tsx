@@ -12,11 +12,12 @@ import { Lesson } from "@/lib/curriculum";
 const CodeEditor = dynamic(() => import("./CodeEditor"), { ssr: false });
 
 interface RightPanelProps {
+  moduleId: string;
   lesson: Lesson;
   onTestResults?: (results: { passed: boolean; error?: string }[] | null) => void;
 }
 
-export default function RightPanel({ lesson, onTestResults }: RightPanelProps) {
+export default function RightPanel({ moduleId, lesson, onTestResults }: RightPanelProps) {
   const [code, setCode] = useState(lesson.defaultCode);
   const [output, setOutput] = useState<OutputLog[]>([]);
   const workerRef = useRef<Worker | null>(null);
@@ -26,7 +27,7 @@ export default function RightPanel({ lesson, onTestResults }: RightPanelProps) {
 
   // Reset code when lesson changes
   useEffect(() => {
-    const saved = getSavedSolution(lesson.id);
+    const saved = getSavedSolution(`${moduleId}:${lesson.id}`);
     setCode(saved || lesson.defaultCode);
     setOutput([]);
     setIsInitialized(true);
@@ -68,7 +69,7 @@ export default function RightPanel({ lesson, onTestResults }: RightPanelProps) {
         onTestResults?.(results);
         const allPassed = results && results.length > 0 && results.every((r: any) => r.passed);
         if (allPassed) {
-          markLessonCompleted(lesson.id, code);
+          markLessonCompleted(`${moduleId}:${lesson.id}`, code);
           setOutput((prev) => [...prev, { type: "return", text: "✓ Todos os testes passaram!" }]);
         } else {
           setOutput((prev) => [...prev, { type: "error", text: "✕ Algum teste falhou." }]);

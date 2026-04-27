@@ -12,20 +12,23 @@ interface TopbarProps {
   totalLessons?: number;
   prevUrl?: string | null;
   nextUrl?: string | null;
+  moduleId?: string;
 }
 
-export default function Topbar({ 
-  currentModule, 
-  currentLesson, 
-  currentLessonIndex = 0, 
+export default function Topbar({
+  currentModule,
+  currentLesson,
+  currentLessonIndex = 0,
   totalLessons = 1,
   prevUrl,
-  nextUrl
+  nextUrl,
+  moduleId
 }: TopbarProps) {
   const { isLessonCompleted } = useProgress();
-  
+
   const progressPercent = Math.round(((currentLessonIndex + 1) / totalLessons) * 100);
-  const isCompleted = currentLesson ? isLessonCompleted(currentLesson.id) : false;
+  const lessonKey = moduleId && currentLesson ? `${moduleId}:${currentLesson.id}` : currentLesson?.id ?? "";
+  const isCompleted = currentLesson ? isLessonCompleted(lessonKey) : false;
 
   return (
     <div className={styles.topbar}>
