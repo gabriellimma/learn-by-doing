@@ -7,6 +7,7 @@ import LeftPanel from "@/components/ide/LeftPanel";
 import RightPanel from "@/components/ide/RightPanel";
 import { curriculum } from "@/lib/curriculum";
 import { useParams, useRouter } from "next/navigation";
+import SuccessModal from "@/components/ide/SuccessModal";
 
 export default function IDEPage() {
   const params = useParams();
@@ -16,8 +17,8 @@ export default function IDEPage() {
 
   const [leftWidth, setLeftWidth] = useState(42); // percentage
   const [testResults, setTestResults] = useState<{ passed: boolean; error?: string }[] | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const isResizing = useRef(false);
-  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Find the current module and lesson
   const currentModuleIndex = curriculum.findIndex((m) => m.id === moduleId);
@@ -54,10 +55,7 @@ export default function IDEPage() {
 
   useEffect(() => {
     setTestResults(null);
-    if (advanceTimerRef.current) {
-      clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
+    setShowSuccessModal(false);
   }, [lessonId]);
 
   useEffect(() => {
@@ -96,10 +94,16 @@ export default function IDEPage() {
   const handleTestResults = (results: { passed: boolean; error?: string }[] | null) => {
     setTestResults(results);
     const allPassed = results && results.length > 0 && results.every((r) => r.passed);
-    if (allPassed && nextUrl) {
-      advanceTimerRef.current = setTimeout(() => {
-        router.push(nextUrl);
-      }, 2000);
+    if (allPassed) {
+      setShowSuccessModal(true);
+    }
+  };
+
+  const handleNext = () => {
+    if (nextUrl) {
+      router.push(nextUrl);
+    } else {
+      router.push("/learning");
     }
   };
 
@@ -109,13 +113,14 @@ export default function IDEPage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--fg)" }}>
-      <Topbar 
-        currentModule={currentModule} 
+      <Topbar
+        currentModule={currentModule}
         currentLesson={currentLesson}
         currentLessonIndex={currentLessonIndex}
         totalLessons={currentModule.lessons.length}
         prevUrl={prevUrl}
         nextUrl={nextUrl}
+        moduleId={moduleId}
       />
       
       <div className={styles.main}>
@@ -126,9 +131,16 @@ export default function IDEPage() {
         <div className={styles.resizeHandle} onMouseDown={handleMouseDown}></div>
 
         <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--bg)", position: "relative" }}>
-          <RightPanel lesson={currentLesson} onTestResults={handleTestResults} />
+          <RightPanel moduleId={moduleId} lesson={currentLesson} onTestResults={handleTestResults} />
         </div>
       </div>
+
+      <SuccessModal 
+        isOpen={showSuccessModal} 
+        onClose={() => setShowSuccessModal(false)}
+        onNext={handleNext}
+        isLastLesson={!nextUrl}
+      />
     </div>
   );
 }

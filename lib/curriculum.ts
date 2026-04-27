@@ -363,8 +363,232 @@ let somaImplicita;
 let subImplicita;
 let igualdadeFraca;
 let igualdadeEstrita;
-`,
-      },
-    ],
+`
+      }
+    ]
   },
+  {
+    id: "m2",
+    title: "Condicionais",
+    difficulty: "Intermediário",
+    lessons: [
+      {
+        id: "l1",
+        title: "O básico do `if`",
+        description: "A estrutura `if` (se) permite que seu código tome decisões. Se a condição entre parênteses for verdadeira (`true`), o bloco de código dentro das chaves será executado.",
+        exampleCode: `const idade = 20;
+if (idade >= 18) {
+  console.log("Pode entrar!");
+}`,
+        taskDescription: "Declare uma variável `chuva` com o valor `true`. Use um `if` para verificar se `chuva` é verdadeiro e, dentro do bloco, declare uma variável `trazerGuardaChuva` com o valor `true`.",
+        hint: "A estrutura é `if (condicao) { ... }`. Lembre-se que variáveis declaradas dentro de um bloco `if` só existem lá se usar `let` ou `const`, mas para este teste, declare-a sem problemas.",
+        testCases: [
+          {
+            description: "chuva deve ser true",
+            code: "chuva === true"
+          },
+          {
+            description: "trazerGuardaChuva deve ser true",
+            code: "trazerGuardaChuva === true"
+          }
+        ],
+        defaultCode: `// Declare chuva e o bloco if
+`
+      },
+      {
+        id: "l2",
+        title: "Usando o `else`",
+        description: "O `else` (senão) define o que acontece quando a condição do `if` é falsa. É o caminho alternativo do seu código.",
+        exampleCode: `const hora = 14;
+if (hora < 12) {
+  console.log("Bom dia!");
+} else {
+  console.log("Boa tarde!");
+}`,
+        taskDescription: "Declare `nota` como `5`. Se `nota` for maior ou igual a `7`, declare `resultado` como `\"Aprovado\"`. Caso contrário (`else`), declare `resultado` como `\"Reprovado\"`.",
+        hint: "Combine `if (condicao) { ... }` com `else { ... }`.",
+        testCases: [
+          {
+            description: "resultado deve ser \"Reprovado\" para nota 5",
+            code: "resultado === \"Reprovado\""
+          }
+        ],
+        defaultCode: `const nota = 5;
+let resultado;
+
+// Use if/else para definir o resultado
+`
+      },
+      {
+        id: "l3",
+        title: "Encadeando com `else if`",
+        description: "Quando você tem mais de duas opções, pode usar o `else if`. Ele permite testar múltiplas condições em sequência.",
+        exampleCode: `const sinal = "amarelo";
+if (sinal === "verde") {
+  console.log("Siga");
+} else if (sinal === "amarelo") {
+  console.log("Atenção");
+} else {
+  console.log("Pare");
+}`,
+        taskDescription: "Declare `temperatura` como `35`. Se for maior que `30`, `clima` deve ser `\"Quente\"`. Se for entre `20` e `30` (inclusive), `clima` deve ser `\"Agradável\"`. Se for menor que `20`, `clima` deve ser `\"Frio\"`.",
+        hint: "Use `if`, depois `else if`, e termine com `else`.",
+        testCases: [
+          {
+            description: "clima deve ser \"Quente\" para 35 graus",
+            code: "clima === \"Quente\""
+          }
+        ],
+        defaultCode: `const temperatura = 35;
+let clima;
+
+// Use if / else if / else
+`
+      },
+      {
+        id: "l4",
+        title: "Comparadores de Grandeza",
+        description: "Usamos `>`, `<`, `>=` e `<=` para comparar números. Essas expressões sempre resultam em um valor booleano (`true` ou `false`).",
+        exampleCode: `console.log(10 > 5);  // true
+console.log(5 <= 5);  // true
+console.log(3 < 1);   // false`,
+        taskDescription: "Declare `estoque` como `10` e `pedido` como `12`. Declare `podeAtender` como o resultado da comparação: `estoque` é maior ou igual ao `pedido`?",
+        hint: "Use o operador `>=` para comparar `estoque` e `pedido`.",
+        testCases: [
+          {
+            description: "podeAtender deve ser false",
+            code: "podeAtender === false"
+          }
+        ],
+        defaultCode: `const estoque = 10;
+const pedido = 12;
+
+// Declare podeAtender
+`
+      },
+      {
+        id: "l5",
+        title: "Igualdade Estrita",
+        description: "Em JavaScript, `===` verifica se o valor E o tipo são iguais. Já `!==` verifica se são diferentes. Evite usar `==` pois ele pode causar comportamentos inesperados.",
+        exampleCode: `console.log(5 === 5);    // true
+console.log(5 === "5");  // false
+console.log(10 !== 5);   // true`,
+        taskDescription: "Declare `senhaSalva` como `\"1234\"` e `senhaDigitada` como `1234` (número). Declare `acessoConcedido` comparando as duas com igualdade estrita (`===`).",
+        hint: "Lembre-se que string e número não são estritamente iguais.",
+        testCases: [
+          {
+            description: "acessoConcedido deve ser false",
+            code: "acessoConcedido === false"
+          }
+        ],
+        defaultCode: `const senhaSalva = "1234";
+const senhaDigitada = 1234;
+
+// Declare acessoConcedido
+`
+      },
+      {
+        id: "l6",
+        title: "Operador Lógico E (`&&`)",
+        description: "O operador `&&` retorna `true` apenas se TODAS as condições forem verdadeiras.",
+        exampleCode: `const temOvo = true;
+const temLeite = true;
+const podeFazerBolo = temOvo && temLeite; // true`,
+        taskDescription: "Declare `usuarioLogado` como `true` e `possuiAdmin` como `false`. Declare `podeDeletar` que será `true` apenas se o usuário estiver logado E for admin.",
+        hint: "Use o operador `&&`.",
+        testCases: [
+          {
+            description: "podeDeletar deve ser false",
+            code: "podeDeletar === false"
+          }
+        ],
+        defaultCode: `const usuarioLogado = true;
+const possuiAdmin = false;
+
+// Declare podeDeletar
+`
+      },
+      {
+        id: "l7",
+        title: "Operador Lógico OU (`||`)",
+        description: "O operador `||` retorna `true` se PELO MENOS UMA das condições for verdadeira.",
+        exampleCode: `const temDinheiro = false;
+const temCartao = true;
+const podeComprar = temDinheiro || temCartao; // true`,
+        taskDescription: "Declare `ehSabado` como `false` e `ehDomingo` como `true`. Declare `ehFimDeSemana` que será verdadeiro se for sábado OU domingo.",
+        hint: "Use o operador `||`.",
+        testCases: [
+          {
+            description: "ehFimDeSemana deve ser true",
+            code: "ehFimDeSemana === true"
+          }
+        ],
+        defaultCode: `const ehSabado = false;
+const ehDomingo = true;
+
+// Declare ehFimDeSemana
+`
+      },
+      {
+        id: "l8",
+        title: "Operador de Negação (`!`)",
+        description: "O operador `!` inverte o valor booleano. O que é `true` vira `false`, e vice-versa.",
+        exampleCode: `const ligado = true;
+console.log(!ligado); // false`,
+        taskDescription: "Declare `estaVazio` como `false`. Declare `temConteudo` como a negação de `estaVazio`.",
+        hint: "Use `!` antes da variável.",
+        testCases: [
+          {
+            description: "temConteudo deve ser true",
+            code: "temConteudo === true"
+          }
+        ],
+        defaultCode: `const estaVazio = false;
+
+// Declare temConteudo
+`
+      },
+      {
+        id: "l9",
+        title: "Operador Ternário",
+        description: "O ternário é um atalho para o `if/else` em uma única linha. Sua estrutura é: `condicao ? valor_se_true : valor_se_false`.",
+        exampleCode: `const idade = 15;
+const status = idade >= 18 ? "Adulto" : "Menor";`,
+        taskDescription: "Declare `saldo` como `-10`. Use um ternário para definir `mensagem` como `\"Positivo\"` se saldo for maior ou igual a zero, ou `\"Negativo\"` caso contrário.",
+        hint: "A estrutura é `const x = condicao ? 'sim' : 'nao';`.",
+        testCases: [
+          {
+            description: "mensagem deve ser \"Negativo\"",
+            code: "mensagem === \"Negativo\""
+          }
+        ],
+        defaultCode: `const saldo = -10;
+
+// Declare mensagem usando ternário
+`
+      },
+      {
+        id: "l10",
+        title: "Desafio: Calculadora de Desconto",
+        description: "Vamos juntar tudo! Calcule o preço final de um produto baseado no valor e no método de pagamento.",
+        exampleCode: `const valor = 100;
+const metodo = "pix";
+const final = metodo === "pix" ? valor * 0.9 : valor;`,
+        taskDescription: "Declare `valorCompra` como `200` e `ehPrimeiraCompra` como `true`. Se for a primeira compra, o desconto é de `20%`. Caso contrário, é `0%`. Calcule o `valorFinal`.",
+        hint: "20% de desconto significa multiplicar por 0.8.",
+        testCases: [
+          {
+            description: "valorFinal deve ser 160 para primeira compra de 200",
+            code: "valorFinal === 160"
+          }
+        ],
+        defaultCode: `const valorCompra = 200;
+const ehPrimeiraCompra = true;
+
+// Calcule valorFinal com base no desconto
+`
+      }
+    ]
+  }
 ];
+
