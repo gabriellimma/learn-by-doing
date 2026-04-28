@@ -589,6 +589,188 @@ const ehPrimeiraCompra = true;
 `
       }
     ]
-  }
+  },
+  {
+    id: "m3",
+    title: "Laços de Repetição",
+    difficulty: "Intermediário",
+    lessons: [
+      {
+        id: "l1",
+        title: "O laço `for` básico",
+        description:
+          "O laço `for` repete um bloco de código um número determinado de vezes. Sua estrutura tem três partes: inicialização (`let i = 0`), condição (`i < 5`) e incremento (`i++`). É o laço mais usado quando você sabe quantas repetições precisa.",
+        exampleCode: `for (let i = 0; i < 3; i++) {\n  console.log(i); // 0, 1, 2\n}`,
+        taskDescription:
+          "Use um laço `for` que começa em `0`, vai até `4` (inclusive) e incrementa de 1 em 1. Dentro do laço, acumule a soma de todos os índices em uma variável `soma` declarada antes do laço.",
+        hint: "Declare `let soma = 0` antes do `for`. Dentro do laço, use `soma += i` para acumular.",
+        testCases: [
+          {
+            description: "soma deve ser 10 (0+1+2+3+4)",
+            code: "soma === 10",
+          },
+        ],
+        defaultCode: `let soma = 0;\n\n// Use um for para somar de 0 a 4\n`,
+      },
+      {
+        id: "l2",
+        title: "Contando de trás para frente",
+        description:
+          "O laço `for` não precisa incrementar — você pode decrementar com `i--` para contar regressivamente. Basta ajustar a condição para verificar quando parar.",
+        taskDescription:
+          "Use um laço `for` que começa em `5` e conta regressivamente até `1` (inclusive), decrementando 1 a cada iteração. Dentro do laço, acumule todos os valores em `somaRegressiva`.",
+        hint: "A condição deve ser `i >= 1` e o passo deve ser `i--`.",
+        testCases: [
+          {
+            description: "somaRegressiva deve ser 15 (5+4+3+2+1)",
+            code: "somaRegressiva === 15",
+          },
+        ],
+        defaultCode: `let somaRegressiva = 0;\n\n// Use um for regressivo de 5 até 1\n`,
+      },
+      {
+        id: "l3",
+        title: "Iterando sobre um array com `for`",
+        description:
+          "Um uso clássico do `for` é percorrer todos os elementos de um array usando o índice. O índice vai de `0` até `array.length - 1`.",
+        exampleCode: `const frutas = ["maçã", "banana", "laranja"];\nfor (let i = 0; i < frutas.length; i++) {\n  console.log(frutas[i]);\n}`,
+        taskDescription:
+          'Dado o array `const convidados = ["Ana", "Bruno", "Carla", "Diego"]`, use um `for` para contar quantos convidados existem sem usar `.length` diretamente — incremente um contador `total` a cada iteração.',
+        hint: "Declare `let total = 0` e dentro do laço faça `total++` a cada iteração.",
+        testCases: [
+          {
+            description: "total deve ser 4",
+            code: "total === 4",
+          },
+        ],
+        defaultCode: `const convidados = ["Ana", "Bruno", "Carla", "Diego"];\nlet total = 0;\n\n// Use um for para contar os convidados\n`,
+      },
+      {
+        id: "l4",
+        title: "Desafio `for`: Tabuada",
+        description:
+          "Vamos aplicar o `for` em um cenário prático: gerar a tabuada de um número. A tabuada de N de 1 a 10 é simplesmente N multiplicado por cada valor de 1 a 10.",
+        taskDescription:
+          "Declare `const numero = 7`. Use um `for` de `1` a `10` (inclusive) para calcular a soma de todos os resultados da tabuada de 7 (ou seja, `7*1 + 7*2 + ... + 7*10`). Guarde o resultado em `somaTabuada`.",
+        hint: "Dentro do laço, acumule com `somaTabuada += numero * i`.",
+        testCases: [
+          {
+            description: "somaTabuada deve ser 385 (7 × 55, onde 55 = 1+2+...+10)",
+            code: "somaTabuada === 385",
+          },
+        ],
+        defaultCode: `const numero = 7;\nlet somaTabuada = 0;\n\n// Use um for de 1 a 10 para somar a tabuada de numero\n`,
+      },
+      {
+        id: "l5",
+        title: "O laço `while` básico",
+        description:
+          "O laço `while` repete um bloco enquanto uma condição for verdadeira. Diferente do `for`, ele é ideal quando você não sabe de antemão quantas vezes o laço vai rodar. Cuidado: se a condição nunca se tornar `false`, o laço roda infinitamente.",
+        exampleCode: `let contador = 0;\nwhile (contador < 3) {\n  console.log(contador); // 0, 1, 2\n  contador++;\n}`,
+        taskDescription:
+          "Declare `let estoque = 20`. Use um `while` para simular vendas: enquanto `estoque` for maior que `0`, subtraia `3` por iteração (cada venda retira 3 unidades). Conte quantas vendas completas foram realizadas em `vendas` antes do estoque ficar em 0 ou menos.",
+        hint: "Declare `let vendas = 0` antes do laço. Dentro do `while`, faça `estoque -= 3` e `vendas++`.",
+        testCases: [
+          {
+            description:
+              "vendas deve ser 7 (20 / 3 = 6.66, logo 7 subtrações levam estoque a <= 0 com passos de -3: 20,17,14,11,8,5,2,-1)",
+            code: "vendas === 7",
+          },
+        ],
+        defaultCode: `let estoque = 20;\nlet vendas = 0;\n\n// Use while para simular vendas de 3 unidades até o estoque acabar\n`,
+      },
+      {
+        id: "l6",
+        title: "Acumulando com `while`",
+        description:
+          "O `while` é ótimo para acumulações onde a condição de parada depende do valor acumulado. Por exemplo: continue somando até ultrapassar um limite.",
+        taskDescription:
+          "Declare `let saldo = 0` e `let meses = 0`. Use um `while` para simular poupança: a cada iteração, some `250` ao `saldo` e incremente `meses`. Pare quando `saldo` for maior ou igual a `1000`. No final, `meses` deve conter quantos meses foram necessários.",
+        hint: "A condição do `while` deve ser `saldo < 1000`. Não esqueça de incrementar `meses` dentro do laço.",
+        testCases: [
+          {
+            description: "meses deve ser 4 (250*4 = 1000)",
+            code: "meses === 4",
+          },
+          {
+            description: "saldo deve ser 1000 ao final",
+            code: "saldo === 1000",
+          },
+        ],
+        defaultCode: `let saldo = 0;\nlet meses = 0;\n\n// Use while para simular poupança mensal de 250 até atingir 1000\n`,
+      },
+      {
+        id: "l7",
+        title: "Desafio `while`: Divisão por 2",
+        description:
+          "Alguns algoritmos repetem uma operação até que um valor chegue a um estado específico — por exemplo, dividir um número pela metade até chegar a 1 ou menos. O `while` é natural para isso.",
+        taskDescription:
+          "Declare `let valor = 64`. Use um `while` para dividir `valor` por `2` repetidamente enquanto `valor` for maior que `1`. Conte quantas divisões foram necessárias em `divisoes`.",
+        hint: "Declare `let divisoes = 0`. Dentro do laço, faça `valor /= 2` e `divisoes++`.",
+        testCases: [
+          {
+            description: "divisoes deve ser 6 (64→32→16→8→4→2→1)",
+            code: "divisoes === 6",
+          },
+          {
+            description: "valor deve ser 1 ao final",
+            code: "valor === 1",
+          },
+        ],
+        defaultCode: `let valor = 64;\nlet divisoes = 0;\n\n// Use while para dividir valor por 2 até chegar em 1\n`,
+      },
+      {
+        id: "l8",
+        title: "O laço `for...of`",
+        description:
+          "O `for...of` percorre diretamente os valores de um array (ou qualquer iterável), sem precisar de índice. É mais legível que o `for` clássico quando você só precisa dos valores, não das posições.",
+        exampleCode: `const cores = ["vermelho", "azul", "verde"];\nfor (const cor of cores) {\n  console.log(cor);\n}`,
+        taskDescription:
+          "Dado o array `const precos = [15.90, 8.50, 23.00, 4.75]`, use um `for...of` para somar todos os preços em `totalCarrinho`.",
+        hint: "Declare `let totalCarrinho = 0` antes do laço. Dentro do `for...of`, acumule com `totalCarrinho += preco`.",
+        testCases: [
+          {
+            description: "totalCarrinho deve ser 52.15",
+            code: "Math.abs(totalCarrinho - 52.15) < 0.001",
+          },
+        ],
+        defaultCode: `const precos = [15.90, 8.50, 23.00, 4.75];\nlet totalCarrinho = 0;\n\n// Use for...of para somar os preços\n`,
+      },
+      {
+        id: "l9",
+        title: "Filtrando com `for...of`",
+        description:
+          "Combine `for...of` com `if` para filtrar apenas os elementos que atendem a uma condição — por exemplo, selecionar apenas os números acima de um limite.",
+        taskDescription:
+          "Dado o array `const temperaturas = [18, 32, 25, 9, 41, 28]`, use um `for...of` combinado com `if` para contar quantas temperaturas são maiores que `25`. Guarde o resultado em `diasQuentes`.",
+        hint: "Declare `let diasQuentes = 0`. Para cada temperatura no laço, verifique `if (temperatura > 25)` e incremente `diasQuentes`.",
+        testCases: [
+          {
+            description: "diasQuentes deve ser 3 (32, 41, 28 são > 25)",
+            code: "diasQuentes === 3",
+          },
+        ],
+        defaultCode: `const temperaturas = [18, 32, 25, 9, 41, 28];\nlet diasQuentes = 0;\n\n// Use for...of + if para contar temperaturas acima de 25\n`,
+      },
+      {
+        id: "l10",
+        title: "`break` e `continue`",
+        description:
+          "`break` interrompe o laço imediatamente. `continue` pula para a próxima iteração sem executar o restante do bloco atual. Ambos funcionam com `for`, `while` e `for...of`.",
+        exampleCode: `for (let i = 0; i < 10; i++) {\n  if (i === 5) break;       // para tudo ao chegar em 5\n  if (i % 2 === 0) continue; // pula os pares\n  console.log(i);            // imprime 1, 3\n}`,
+        taskDescription:
+          "Dado o array `const numeros = [3, 7, 2, 9, 4, 6, 1, 8]`, use um `for...of` para somar os números. Use `continue` para pular números pares e `break` para parar quando encontrar um número maior que `8`. Guarde a soma em `somaFiltrada`.",
+        hint: "Dentro do `for...of`: primeiro verifique `if (numero > 8) break;`, depois `if (numero % 2 === 0) continue;`, então acumule `somaFiltrada += numero`.",
+        testCases: [
+          {
+            description:
+              "somaFiltrada deve ser 20 (3+7+9+1=20; pares 2,4,6,8 são pulados com continue; nenhum número é > 8, então break não é acionado)",
+            code: "somaFiltrada === 20",
+          },
+        ],
+        defaultCode: `const numeros = [3, 7, 2, 9, 4, 6, 1, 8];\nlet somaFiltrada = 0;\n\n// Use for...of com continue (pular pares) e break (parar se > 8)\n`,
+      },
+    ],
+  },
 ];
 
